@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/*
+  Tailwind v4 theme — soft, elegant floral palette.
+  We expose a small set of brand colors + serif/sans font stacks
+  so components can stay declarative (e.g. text-petal, font-serif).
+*/
+@theme {
+  --color-blush-50: #fdf7f6;
+  --color-blush-100: #fbeceb;
+  --color-blush-200: #f6d7d5;
+  --color-blush-300: #eeb4b1;
+  --color-blush-400: #e08d8a;
+  --color-blush-500: #c9645f;
+  --color-blush-600: #a64b46;
+
+  --color-petal-50: #fef5f7;
+  --color-petal-100: #fde6ec;
+  --color-petal-200: #fbcbd6;
+  --color-petal-300: #f4a0b3;
+  --color-petal-400: #e87394;
+  --color-petal-500: #d44b78;
+
+  --color-leaf-50: #f5f8f2;
+  --color-leaf-100: #e6efdc;
+  --color-leaf-200: #c9dbb3;
+  --color-leaf-300: #a3c082;
+  --color-leaf-400: #7ea25a;
+  --color-leaf-500: #5d8240;
+
+  --color-cream-50: #fefcf9;
+  --color-cream-100: #fbf6ee;
+  --color-cream-200: #f5ecdc;
+
+  --color-ink-900: #1f1a1c;
+  --color-ink-700: #4a3f44;
+  --color-ink-500: #8a7d83;
+
+  --font-serif:
+    "Cormorant Garamond", "Times New Roman", ui-serif, Georgia, serif;
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Reset Vite scaffold root rules so we own the layout. */
+:root {
+  color-scheme: light;
+  font-family: var(--font-sans);
+  color: var(--color-ink-700);
+  background: var(--color-cream-50);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  color: var(--color-ink-900);
+  letter-spacing: -0.01em;
+}
+
+/* ----- Animations -------------------------------------------------- */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes toast-slide-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out both;
+}
+.animate-float-slow {
+  animation: float-slow 4s ease-in-out infinite;
+}
+.animate-toast {
+  animation: toast-slide-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scrollbar polish for the cart drawer / filter rail */
+.scroll-soft::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll-soft::-webkit-scrollbar-thumb {
+  background: var(--color-blush-200);
+  border-radius: 999px;
+}
+.scroll-soft::-webkit-scrollbar-track {
+  background: transparent;
+}
